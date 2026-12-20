@@ -1,1 +1,70 @@
+* {
+  box-sizing: border-box;
+}
 
+body {
+  margin: 0;
+  background: #101014;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 700px;
+  margin: auto;
+  padding: 25px 16px;
+}
+
+h1 {
+  text-align: center;
+  color: #a78bfa;
+  font-size: 32px;
+}
+
+p {
+  text-align: center;
+  color: #aaa;
+}
+
+#messages {
+  min-height: 55vh;
+  padding: 15px 0;
+}
+
+.message {
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 14px;
+  background: #24242d;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  background: #5136a8;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  position: sticky;
+  bottom: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #555;
+  border-radius: 12px;
+  background: #24242d;
+  color: white;
+}
+
+button {
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #8b5cf6;
+  color: white;
+  font-weight: bold;
+}
