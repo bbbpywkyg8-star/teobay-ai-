@@ -8,32 +8,34 @@ workflows:
     environment:
       node: 22
       xcode: latest
-      vars:
-        BUNDLE_ID: com.chatgtt.app
 
     scripts:
       - name: Install dependencies
         script: npm install
 
-      - name: Set iOS deployment target
+      - name: Sync Capacitor
+        script: npx cap sync ios
+
+      - name: Fix iOS deployment targets
         script: |
           python3 - <<'PY'
           from pathlib import Path
 
           files = [
-              "ios/App/Podfile",
-              "ios/App/App.xcodeproj/project.pbxproj"
+              "ios/App/App.xcodeproj/project.pbxproj",
+              "ios/App/Pods/Pods.xcodeproj/project.pbxproj"
           ]
 
           for filename in files:
               path = Path(filename)
-              content = path.read_text()
-              content = content.replace("14.0", "15.0")
-              path.write_text(content)
+              if path.exists():
+                  content = path.read_text()
+                  content = content.replace("IPHONEOS_DEPLOYMENT_TARGET = 14.0;", "IPHONEOS_DEPLOYMENT_TARGET = 15.0;")
+                  path.write_text(content)
+                  print("Updated:", filename)
+              else:
+                  print("Missing:", filename)
           PY
-
-      - name: Sync Capacitor
-        script: npx cap sync ios
 
       - name: Build iOS app
         script: |
@@ -43,6 +45,7 @@ workflows:
             -sdk iphoneos \
             -configuration Release \
             -derivedDataPath build \
+            IPHONEOS_DEPLOYMENT_TARGET=15.0 \
             CODE_SIGNING_ALLOWED=NO
 
     artifacts:
