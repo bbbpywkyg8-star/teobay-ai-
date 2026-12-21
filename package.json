@@ -1,3 +1,4 @@
+cat > package.json <<'EOF'
 {
   "name": "chatgtt",
   "version": "1.0.0",
@@ -12,6 +13,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0",
-    "typescript": "5.9.3"
+    "typescript": "^5.9.3"
   }
 }
+EOF
