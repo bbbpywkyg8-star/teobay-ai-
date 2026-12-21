@@ -15,6 +15,23 @@ workflows:
       - name: Install dependencies
         script: npm install
 
+      - name: Set iOS deployment target
+        script: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          files = [
+              "ios/App/Podfile",
+              "ios/App/App.xcodeproj/project.pbxproj"
+          ]
+
+          for filename in files:
+              path = Path(filename)
+              content = path.read_text()
+              content = content.replace("14.0", "15.0")
+              path.write_text(content)
+          PY
+
       - name: Sync Capacitor
         script: npx cap sync ios
 
@@ -30,4 +47,3 @@ workflows:
 
     artifacts:
       - build/Build/Products/Release-iphoneos/*.app
-      - /tmp/xcodebuild_logs/*.log
