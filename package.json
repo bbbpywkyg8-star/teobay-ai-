@@ -1,10 +1,10 @@
-cat > package.json <<'EOF'
+
 {
   "name": "chatgtt",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "echo Chatgtt hazır"
+    "build": "echo Chatgtt hazir"
   },
   "dependencies": {
     "@capacitor/core": "^7.0.0",
@@ -16,4 +16,3 @@ cat > package.json <<'EOF'
     "typescript": "^5.9.3"
   }
 }
-EOF
